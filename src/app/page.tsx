@@ -1,3 +1,5 @@
+import Container from "@/components/layout/Container";
+
 export default function Home() {
-  return <h1>Deep0x1</h1>;
+  return <Container>Deep0x1</Container>;
 }
