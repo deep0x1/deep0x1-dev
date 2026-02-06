@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-900: #0c0a0a;
+    --bg-500: #131313;
+    --bg-100: #191919;
+
+    --fg-900: #fafafa;
+    --fg-500: #a1a1a1;
+    --fg-100: #737373;
+
+    --gr-900: #313135;
+    --gr-100: #1f1f1f;
+
+    --gh-900: #a1a1a1;
+    --gh-700: #818181;
+    --gh-500: #606060;
+    --gh-300: #404040;
+    --gh-100: #1f1f1f;
+  }
+
+  .light {
+    --bg-900: #f5f3f3;
+    --bg-500: #ececec;
+    --bg-100: #e6e6e6;
+
+    --fg-900: #050505;
+    --fg-500: #5e5e5e;
+    --fg-100: #8c8c8c;
+
+    --gr-900: #cbcbcd;
+    --gr-100: #e0e0e0;
+
+    --gh-900: #5e5e5e;
+    --gh-700: #7e7e7e;
+    --gh-500: #9f9f9f;
+    --gh-300: #bfbfbf;
+    --gh-100: #e0e0e0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg-900: var(--bg-900);
+  --color-bg-500: var(--bg-500);
+  --color-bg-100: var(--bg-100);
+
+  --color-fg-900: var(--fg-900);
+  --color-fg-500: var(--fg-500);
+  --color-fg-100: var(--fg-100);
+
+  --color-gr-900: var(--gr-900);
+  --color-gr-100: var(--gr-100);
+
+  --color-gh-900: var(--gh-900);
+  --color-gh-700: var(--gh-700);
+  --color-gh-500: var(--gh-500);
+  --color-gh-300: var(--gh-300);
+  --color-gh-100: var(--gh-100);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
