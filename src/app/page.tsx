@@ -3,6 +3,8 @@ import Block from "@/components/layout/Block";
 import Navbar from "@/components/layout/Navbar";
 import Gap from "@/components/ui/Gap";
 import { Heading } from "@/components/layout/Heading";
+import Grid from "@/components/layout/Grid";
+import ProjectCard from "@/components/ui/ProjectCard";
 
 export default function Home() {
   return (
@@ -39,6 +41,29 @@ export default function Home() {
         </Heading>
       </Block>
 
+      <Block>
+        <p className="text-fg-500 leading-6">
+          Below is a selection of my work, showcasing my journey in building
+          complete, end-to-end applications. Each project represents a unique
+          problem-solving challenge. I encourage you to explore the live demos
+          and dive into the source code on GitHub to see how they were built.
+        </p>
+      </Block>
+
+      <Block>
+        <Grid>
+          <ProjectCard
+            title="Bento (Cloud Host)"
+            description="Serveless project deployment platform."
+            href="/"
+          />
+          <ProjectCard
+            title="Bento (Cloud Host)"
+            description="Serveless project deployment platform."
+            href="/"
+          />
+        </Grid>
+      </Block>
     </Container>
   );
 }
