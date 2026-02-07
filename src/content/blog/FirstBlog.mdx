@@ -1,0 +1,80 @@
+---
+title: "Demystifying Server Components: A Deep Dive into Next.js 14"
+date: "Nov 20, 2025"
+read: "5 min"
+---
+
+<Section>
+
+When animating the exit of a component, it often feels better to make the animation slightly subtler than the enter animation.
+
+</Section>
+
+<Section>
+  <Img src="/content/blog/FirstBlog/FirstBlog_Img1.png" alt="image" />
+</Section>
+
+<Section>
+  <Gap />
+</Section>
+
+# Intro
+
+<Section>
+
+In finance, decimals are essential for accurately representing currency and its value. To earn users’ trust, the way they are displayed is just as important as the overall look and feel of your interfaces.
+
+While it is straightforward to represent fiat values with 2 decimal places (e.g., $0.02), the same cannot be said for crypto.
+
+In fact, most crypto assets trade in micro-values, and the ERC-20 token standard, for example, employs up to 18 decimal places by default.
+
+</Section>
+
+<Section>
+  <Gap />
+</Section>
+
+# The Most Common Problems
+
+<Section>
+
+Most front-end engineers and designers (myself included) often opt for the simplest solution: truncating decimals dynamically with js or css. You’ve probably seen solutions like these online:
+
+While it is straightforward to represent fiat values with 2 decimal places (e.g., $0.02), the same cannot be said for crypto.
+
+In fact, most crypto assets trade in micro-values, and the ERC-20 token standard, for example, employs up to 18 decimal places by default.
+
+</Section>
+
+<Section>
+
+<Img src="/content/blog/FirstBlog/FirstBlog_Img2.png" alt="image" />
+
+</Section>
+
+<Section>
+
+Option B introduces a problem: while the ellipses (...) and the fiat value ($0.02) suggest there’s more to the user’s balance, the display can still mislead users.
+
+The issue becomes more serious when no fiat equivalent is available. Without the supporting context of a dollar value, the truncated display leaves users uncertain whether they hold any balance at all.
+
+</Section>
+
+<Section>
+
+```jsx showLineNumbers{1}
+import { useFloating } from "@floating-ui/react";
+
+function MyComponent() {
+  const { refs, floatingStyles } = useFloating();
+
+  return (
+    <>
+      <div ref={refs.setReference} />
+      <div ref={refs.setFloating} style={floatingStyles} />
+    </>
+  );
+}
+```
+
+</Section>

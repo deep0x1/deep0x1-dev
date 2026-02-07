@@ -1,4 +1,4 @@
-import { getAllPost } from "@/lib/mdx";
+import { getAllPosts } from "@/lib/mdx";
 import { cn } from "@/lib/utils";
 import ProjectCard from "../ui/ProjectCard";
 
@@ -13,7 +13,7 @@ export default function ProjectGrid({
   sortBy,
   className,
 }: ProjectGridProps) {
-  const allProjects = getAllPost("projects");
+  const allProjects = getAllPosts("projects");
   const projects = limit ? allProjects.slice(0, limit) : allProjects;
 
   if (!projects || projects.length === 0) {

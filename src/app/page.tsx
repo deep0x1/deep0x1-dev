@@ -4,6 +4,8 @@ import Navbar from "@/components/layout/Navbar";
 import Gap from "@/components/ui/Gap";
 import { Heading } from "@/components/layout/Heading";
 import ProjectGrid from "@/components/layout/ProjectGrid";
+import BlogList from "@/components/layout/BlogList";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -69,6 +71,16 @@ export default function Home() {
           I've been working on.
         </p>
       </Block>
+
+      <Block>
+        <BlogList limit={5} />
+      </Block>
+
+      <Block>
+        <Gap isLarge={true} />
+      </Block>
+
+      <Footer />
     </Container>
   );
 }

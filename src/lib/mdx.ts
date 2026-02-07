@@ -42,7 +42,7 @@ export function getPostBySlug(
   return post;
 }
 
-export function getAllPost(type: "blog" | "projects"): Post[] {
+export function getAllPosts(type: "blog" | "projects"): Post[] {
   const contentDir = path.join(baseContentDir, type);
   if (!fs.existsSync(contentDir)) return [];
 
