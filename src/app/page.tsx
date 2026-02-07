@@ -3,8 +3,7 @@ import Block from "@/components/layout/Block";
 import Navbar from "@/components/layout/Navbar";
 import Gap from "@/components/ui/Gap";
 import { Heading } from "@/components/layout/Heading";
-import Grid from "@/components/layout/Grid";
-import ProjectCard from "@/components/ui/ProjectCard";
+import ProjectGrid from "@/components/layout/ProjectGrid";
 
 export default function Home() {
   return (
@@ -51,18 +50,24 @@ export default function Home() {
       </Block>
 
       <Block>
-        <Grid>
-          <ProjectCard
-            title="Bento (Cloud Host)"
-            description="Serveless project deployment platform."
-            href="/"
-          />
-          <ProjectCard
-            title="Bento (Cloud Host)"
-            description="Serveless project deployment platform."
-            href="/"
-          />
-        </Grid>
+        <ProjectGrid limit={4} />
+      </Block>
+
+      <Block>
+        <Gap isLarge={true} />
+      </Block>
+
+      <Block wide={true}>
+        <Heading meta={{ href: "/projects", text: "view all" }}>BLOG</Heading>
+      </Block>
+
+      <Block>
+        <p className="text-fg-500 leading-6">
+          Below is a selection of my articles on software engineering, design,
+          and technology. Each post is an attempt to share knowledge and clarify
+          complex topics. I invite you to read through my thoughts and see what
+          I've been working on.
+        </p>
       </Block>
     </Container>
   );
