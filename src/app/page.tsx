@@ -1,11 +1,44 @@
 import Container from "@/components/layout/Container";
 import Block from "@/components/layout/Block";
 import Navbar from "@/components/layout/Navbar";
+import Gap from "@/components/ui/Gap";
+import { Heading } from "@/components/layout/Heading";
 
 export default function Home() {
   return (
     <Container>
       <Navbar />
+
+      <Block>
+        <Gap />
+      </Block>
+
+      <Block>
+        <p className="text-fg-900 leading-6">
+          Hi, I'm Dipankar. I'm a full-stack developer passionate about building
+          thoughtful and performant digital experiences from the ground up. I
+          thrive on the journey of transforming a complex problem into a product
+          that is simple, intuitive, and a pleasure to use.
+        </p>
+        <p className="text-fg-500 leading-6">
+          My work spans from the frontend to the backend, building intuitive
+          user interfaces with modern frameworks and designing resilient APIs.
+          I'm currently deepening my expertise in Data Structures and Algorithms
+          to write code that is not just functional, but fundamentally
+          performant.
+        </p>
+      </Block>
+
+      <Block>
+        <Gap isLarge={true} />
+      </Block>
+
+      <Block wide={true}>
+        <Heading meta={{ href: "/projects", text: "view all" }}>
+          PROJECTS
+        </Heading>
+      </Block>
+
     </Container>
   );
 }
