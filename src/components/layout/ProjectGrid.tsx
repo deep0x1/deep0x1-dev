@@ -1,27 +1,43 @@
 import { getAllPosts } from "@/lib/mdx";
 import { cn } from "@/lib/utils";
 import ProjectCard from "../ui/ProjectCard";
+import Fuse from "fuse.js";
 
 type ProjectGridProps = {
   limit?: number;
   sortBy?: "newest" | "oldest";
+  query?: string;
   className?: string;
 };
 
 export default function ProjectGrid({
   limit,
-  sortBy,
+  sortBy = "newest",
+  query = "",
   className,
 }: ProjectGridProps) {
   const allProjects = getAllPosts("projects");
-  const projects = limit ? allProjects.slice(0, limit) : allProjects;
+  let projects = limit ? allProjects.slice(0, limit) : allProjects;
 
-  if (!projects || projects.length === 0) {
-    return <div className="text-fg-500">No posts found.</div>;
+  if (query) {
+    const fuse = new Fuse(projects, {
+      includeScore: true,
+      threshold: 0.3,
+      keys: [
+        { name: "metadata.title", weight: 2 },
+        { name: "metadata.description", weight: 1 },
+      ],
+    });
+    const results = fuse.search(query);
+    projects = results.map((result) => result.item);
   }
 
   if (sortBy === "oldest") {
     projects.reverse();
+  }
+
+  if (!projects || projects.length === 0) {
+    return <div className="text-fg-500">No posts found.</div>;
   }
 
   return (
