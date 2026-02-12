@@ -61,3 +61,23 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+code {
+  counter-reset: line;
+}
+
+code > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  width: 1rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--fg-500);
+}
+
+code:not([data-line-numbers]) > [data-line]::before {
+  display: none;
+}

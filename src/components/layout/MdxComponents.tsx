@@ -3,6 +3,7 @@ import Block from "./Block";
 import { MDXHeading } from "./Heading";
 import Gap from "../ui/Gap";
 import Img from "../ui/Img";
+import Code from "../ui/Code.tsx";
 
 type SectionProp = {
   wide?: boolean;
@@ -28,4 +29,7 @@ export const MDXComponents = {
   p: Paragraph,
   Gap: Gap,
   Img: Img,
+  Code,
+  figure: (props: any) => <div {...props} />,
+  figcaption: () => null,
 };
